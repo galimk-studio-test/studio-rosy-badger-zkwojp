@@ -3,10 +3,20 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
+        <title>Stock quote</title>
     </head>
     <body>
-        <div id="app"></div>
+        <div id="app" data-state="empty">
+            <header>
+                <h1>Stock quote</h1>
+                <button id="refresh" type="button">Refresh</button>
+            </header>
+            <main aria-live="polite">
+                <div id="quote" role="status" aria-busy="false">Select Refresh to load a quote.</div>
+                <p id="stale-notice" role="status">Quote may be stale. Refresh to check.</p>
+                <p id="context-note"></p>
+            </main>
+        </div>
         <script type="module" src="/src/main.js"></script>
     </body>
 </html>
